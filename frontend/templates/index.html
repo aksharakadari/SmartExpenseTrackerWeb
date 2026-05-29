@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Expense + Happiness Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Smart Expense + Happiness Tracker</h1>
+
+    <h2>Add Expense</h2>
+    <form method="POST" action="/add_expense">
+        Date: <input type="text" name="date"><br>
+        Description: <input type="text" name="description"><br>
+        Amount: <input type="text" name="amount"><br>
+        Category: <input type="text" name="category"><br>
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <h2>Expenses</h2>
+    <ul>
+        {% for e in expenses %}
+            <li>{{ e[1] }} - {{ e[2] }} - ₹{{ e[3] }} ({{ e[4] }})</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Add Happy Moment</h2>
+    <form method="POST" action="/add_happy">
+        Date: <input type="text" name="date"><br>
+        Moment: <input type="text" name="moment"><br>
+        <button type="submit">Add Happy Moment</button>
+    </form>
+
+    <h2>Happy Moments</h2>
+    <ul>
+        {% for h in happy_moments %}
+            <li>{{ h[1] }} - {{ h[2] }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Weekly Happiness Idea</h2>
+    <p>{{ idea }}</p>
+</body>
+</html>
